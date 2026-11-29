@@ -5,14 +5,17 @@ async function handler(request, { params }) {
     const search = new URL(request.url).search;
     const url = `${TARGET}/api/${path.join("/")}${search}`;
     const headers = new Headers();
-    const cookie = request.headers.get("cookie");
-    const contentType = request.headers.get("content-type");
-    const origin = request.headers.get("origin");
-    const forwardedFor = request.headers.get("x-forwarded-for");
-    if (cookie) headers.set("cookie", cookie);
-    if (contentType) headers.set("content-type", contentType);
-    if (origin) headers.set("origin", origin);
-    if (forwardedFor) headers.set("x-forwarded-for", forwardedFor);
+    const forwardList = [
+      "cookie",
+      "content-type",
+      "origin",
+      "authorization",
+      "x-forwarded-for",
+    ];
+    for (const name of forwardList) {
+      const value = request.headers.get(name);
+      if (value) headers.set(name, value);
+    }
     headers.set("accept", "application/json");
     const hasBody = !["GET", "HEAD"].includes(request.method);
     const response = await fetch(url, {
