@@ -45,18 +45,23 @@ const onImgError = (e) => {
   e.currentTarget.src = FALLBACK_IMG;
 };
 
-/* Adds is-visible once the element scrolls into view */
+/* Reveal elements when they enter the viewport */
 function useReveal(threshold = 0.12) {
   const ref = useRef(null);
 
-  const [visible, setVisible] = useState(
-    typeof IntersectionObserver === "undefined"
-  );
+  // Server and Client both start with false
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
 
-    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (!el) return;
+
+    // Fallback for browsers without IntersectionObserver
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -76,6 +81,7 @@ function useReveal(threshold = 0.12) {
   return [ref, visible];
 }
 
+/* Individual About Card */
 function AboutCard({ card, index }) {
   const [ref, visible] = useReveal();
 
@@ -83,11 +89,15 @@ function AboutCard({ card, index }) {
     <article
       ref={ref}
       className={`about-card ${visible ? "is-visible" : ""}`}
-      style={{ transitionDelay: visible ? `${index * 120}ms` : "0ms" }}
+      style={{
+        transitionDelay: `${index * 120}ms`,
+      }}
     >
       <div className="about-card-body">
         <span className="about-chip">{card.tag}</span>
+
         <h3 className="about-card-title">{card.title}</h3>
+
         <p className="about-card-text">{card.description}</p>
       </div>
 
@@ -103,32 +113,51 @@ function AboutCard({ card, index }) {
   );
 }
 
-export default function AboutSection({ cards = DEFAULT_ABOUT_CARDS }) {
-  const items = cards && cards.length > 0 ? cards : DEFAULT_ABOUT_CARDS;
+/* Main About Section */
+export default function AboutSection({
+  cards = DEFAULT_ABOUT_CARDS,
+}) {
+  const items =
+    cards && cards.length > 0 ? cards : DEFAULT_ABOUT_CARDS;
+
   const [headRef, headVisible] = useReveal();
 
   return (
     <section id="about" className="about-section">
       <div className="about-container">
-        {/* Section heading */}
+
+        {/* Section Heading */}
         <div
           ref={headRef}
-          className={`about-header ${headVisible ? "is-visible" : ""}`}
+          className={`about-header ${
+            headVisible ? "is-visible" : ""
+          }`}
         >
-          <span className="about-eyebrow">Our Story &amp; Craft</span>
-          <h2 className="about-title">More Than Just A Slice</h2>
+          <span className="about-eyebrow">
+            Our Story &amp; Craft
+          </span>
+
+          <h2 className="about-title">
+            More Than Just A Slice
+          </h2>
+
           <p className="about-subtitle">
-            Inspired by Neapolitan tradition and built for Dhaka&apos;s vibrant
-            food culture.
+            Inspired by Neapolitan tradition and built for Dhaka&apos;s
+            vibrant food culture.
           </p>
         </div>
 
-        {/* 3-card bento grid */}
+        {/* About Cards */}
         <div className="about-grid">
           {items.map((card, index) => (
-            <AboutCard key={card.id || index} card={card} index={index} />
+            <AboutCard
+              key={card.id || index}
+              card={card}
+              index={index}
+            />
           ))}
         </div>
+
       </div>
     </section>
   );

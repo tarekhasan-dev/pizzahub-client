@@ -9,17 +9,11 @@ import React, {
   useState,
 } from "react";
 
-import {
-  Plus,
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  Flame,
-  Zap,
-  Leaf,
-  ChefHat,
-} from "lucide-react";
+import { Plus, ChevronLeft, ChevronRight } from "lucide-react";
 
+import Features from "@/components/home/Features";
+import useCart from "@/hooks/useCart";
+import PopularPizzas from "./PopularPizzas";
 import "./MenuSection.css";
 
 const FALLBACK_IMG =
@@ -95,33 +89,6 @@ const FILTERS = [
   { key: "Sides", label: "Sides & Drinks" },
 ];
 
-const PILLARS = [
-  {
-    icon: Flame,
-    tone: "crimson",
-    title: "Wood-Fired Oven",
-    text: "Volcanic stone deck heated with seasoned oak logs at 485°C.",
-  },
-  {
-    icon: Zap,
-    tone: "tangerine",
-    title: "30-Min Hot Delivery",
-    text: "Insulated thermal boxes keep your crust crisp across Dhaka.",
-  },
-  {
-    icon: Leaf,
-    tone: "crimson",
-    title: "Organic Toppings",
-    text: "Farm-fresh basil, heirloom tomatoes, and pure buffalo mozzarella.",
-  },
-  {
-    icon: ChefHat,
-    tone: "tangerine",
-    title: "Master Pizzaiolos",
-    text: "Hand-stretched dough—never rolled—to preserve airy crust bubbles.",
-  },
-];
-
 const onImgError = (e) => {
   e.currentTarget.onerror = null;
   e.currentTarget.src = FALLBACK_IMG;
@@ -131,12 +98,16 @@ export default function MenuSection({
   items = DEFAULT_PIZZAS,
   onAddToCart,
 }) {
+  const { addToCart } = useCart();
+
   const menuItems =
     items && items.length > 0 ? items : DEFAULT_PIZZAS;
 
+  const usingDefaultPizzas =
+    !items || items.length === 0;
+
   const [activeCategory, setActiveCategory] = useState("All");
 
-  // Store the dot index together with its category.
   const [dotState, setDotState] = useState({
     category: "All",
     index: 0,
@@ -144,7 +115,6 @@ export default function MenuSection({
 
   const trackRef = useRef(null);
 
-  // Reset the visible dot automatically when the category changes.
   const activeDot =
     dotState.category === activeCategory ? dotState.index : 0;
 
@@ -164,10 +134,11 @@ export default function MenuSection({
   }, [menuItems, activeCategory]);
 
   const handleAdd = (pizza) => {
-    onAddToCart?.(pizza);
+    (onAddToCart ?? addToCart)({
+      ...pizza,
+      isDemo: usingDefaultPizzas || Boolean(pizza.isDemo),
+    });
   };
-
-  /* Carousel helpers */
 
   const handleScroll = useCallback(() => {
     const track = trackRef.current;
@@ -178,8 +149,7 @@ export default function MenuSection({
 
     if (!firstCard) return;
 
-    const step =
-      firstCard.getBoundingClientRect().width + 20;
+    const step = firstCard.getBoundingClientRect().width + 20;
 
     const idx = Math.round(track.scrollLeft / step);
 
@@ -218,7 +188,6 @@ export default function MenuSection({
   };
 
   useEffect(() => {
-    // Reset carousel position when the filter changes.
     const track = trackRef.current;
 
     if (track) {
@@ -229,194 +198,14 @@ export default function MenuSection({
   return (
     <section id="menu" className="menu-section">
       <div className="menu-container">
-        {/* ============ 1. POPULAR SIGNATURE PIZZAS ============ */}
+        <PopularPizzas
+          items={popularItems}
+          onAdd={handleAdd}
+        />
 
-        <div className="menu-header">
-          <div>
-            <span className="menu-eyebrow menu-eyebrow--tangerine">
-              All-Day Oven Favorites
-            </span>
-
-            <h2 className="menu-title">
-              Popular Signature Pizzas
-            </h2>
-          </div>
-
-          <div className="menu-header-right">
-            <p className="menu-header-note">
-              Baked at 485°C for 90 seconds for that leopard-spotted,
-              airy sourdough crust.
-            </p>
-
-            <a href="#menu-carousel" className="menu-view-btn">
-              <span>View Full Menu</span>
-              <ArrowRight size={16} />
-            </a>
-          </div>
+        <div className="menu-features">
+          <Features />
         </div>
-
-        <div className="popular-grid">
-          {popularItems.map((pizza) => (
-            <article key={pizza.id} className="pizza-card">
-              <div className="pizza-img-wrap">
-                <div className="pizza-img-ring">
-                  <img
-                    src={pizza.image}
-                    alt={pizza.name}
-                    className="pizza-img"
-                    onError={onImgError}
-                  />
-                </div>
-
-                <span className="pizza-badge">
-                  {pizza.category}
-                </span>
-              </div>
-
-              <div className="pizza-info">
-                <h3 className="pizza-name">
-                  {pizza.name}
-                </h3>
-
-                <p className="pizza-desc">
-                  {pizza.description}
-                </p>
-              </div>
-
-              <div className="pizza-footer">
-                <span className="pizza-price">
-                  ৳{Number(pizza.price).toLocaleString()}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() => handleAdd(pizza)}
-                  aria-label={`Add ${pizza.name} to cart`}
-                  className="pizza-add-btn"
-                >
-                  <Plus size={20} />
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* ============ 2. CRAFTED WITH OBSESSION BANNER ============ */}
-
-        <div className="craft-banner">
-          <svg
-            className="craft-art craft-art--left"
-            viewBox="0 0 120 120"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle
-              cx="60"
-              cy="42"
-              r="24"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-
-            <circle
-              cx="60"
-              cy="42"
-              r="6"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-
-            <path
-              d="M60 66L60 112"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-
-            <path
-              d="M36 42H84"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeDasharray="4 4"
-            />
-          </svg>
-
-          <svg
-            className="craft-art craft-art--right"
-            viewBox="0 0 120 120"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 95C40 65 70 45 100 20"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-
-            <path
-              d="M45 68C35 55 42 40 56 46"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-
-            <path
-              d="M68 50C78 62 92 55 86 41"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-
-            <path
-              d="M82 36C72 24 80 12 92 18"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
-
-          <div className="craft-grid">
-            <div className="craft-intro">
-              <span className="craft-chip">
-                Why Foodies Choose Us
-              </span>
-
-              <h2 className="craft-title">
-                Crafted With Obsession
-              </h2>
-
-              <p className="craft-text">
-                Every pie starts with wild yeast starter nurtured
-                daily and locally sourced organic produce.
-              </p>
-            </div>
-
-            <div className="craft-pillars">
-              {PILLARS.map(
-                ({ icon: Icon, tone, title, text }) => (
-                  <div key={title} className="craft-pillar">
-                    <div
-                      className={`craft-icon craft-icon--${tone}`}
-                    >
-                      <Icon size={26} />
-                    </div>
-
-                    <h3 className="craft-pillar-title">
-                      {title}
-                    </h3>
-
-                    <p className="craft-pillar-text">
-                      {text}
-                    </p>
-                  </div>
-                )
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* ============ 3. WHAT TO TRY TODAY ============ */}
 
         <div id="menu-carousel" className="try-grid">
           <div className="try-left">

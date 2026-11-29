@@ -1,18 +1,18 @@
 /* =========================================================
-   PizzaHub MenuSection — matches the reference screenshot
-   Sections: Popular grid • Crafted banner • What to try today
+   PizzaHub MenuSection
+   Sections: Popular (PopularPizzas.css) • Features • What to try today
    ========================================================= */
 
 .menu-section {
-  --cream: #fbf8f3;
-  --cream-dark: #f2ece1;
+  --cream: #faf8f5;
+  --cream-dark: #f3efe6;
   --sage: #e6e9df;
-  --sage-dark: #cfd5c4;
-  --crimson: #c81e1e;
-  --crimson-hover: #a31616;
-  --tangerine: #e86f2c;
-  --charcoal: #1d1b18;
-  --muted: #6e685f;
+  --line: #e7e1d6;
+  --crimson: #c81f1f;
+  --tangerine: #e8590c;
+  --charcoal: #1c1a17;
+  --muted: #5d5850;
+  --badge: #4a4846;
 
   background-color: var(--cream);
   color: var(--charcoal);
@@ -45,365 +45,37 @@
   display: block;
   margin-bottom: 0.5rem;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .menu-eyebrow--tangerine { color: var(--tangerine); }
-.menu-eyebrow--crimson { color: var(--crimson); }
+.menu-eyebrow--crimson { color: var(--tangerine); }
 
 .menu-title {
   margin: 0;
   font-family: var(--font-anton), Anton, Impact, sans-serif;
   font-weight: 400;
-  font-size: clamp(2.25rem, 4.2vw, 3rem);
-  line-height: 1;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
-  color: var(--charcoal);
-}
-
-/* =========================================================
-   1. POPULAR SIGNATURE PIZZAS
-   ========================================================= */
-.menu-header {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 3rem;
-}
-
-@media (min-width: 768px) {
-  .menu-header {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-}
-
-.menu-header-right {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.menu-header-note {
-  display: none;
-  max-width: 20rem;
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-@media (min-width: 640px) {
-  .menu-header-note { display: block; }
-}
-
-.menu-view-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(29, 27, 24, 0.15);
-  background: #fff;
-  color: var(--charcoal);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.2s, color 0.2s;
-}
-.menu-view-btn:hover {
-  background: var(--charcoal);
-  color: #fff;
-}
-
-.popular-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-@media (min-width: 640px) {
-  .popular-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) {
-  .popular-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-/* White rounded pizza card */
-.pizza-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #fff;
-  border: 1px solid rgba(29, 27, 24, 0.05);
-  border-radius: 2rem;
-  padding: 1.5rem;
-  box-shadow: 0 1px 2px rgba(29, 27, 24, 0.05);
-  overflow: hidden;
-  transition: box-shadow 0.3s ease;
-}
-.pizza-card:hover {
-  box-shadow: 0 20px 40px -18px rgba(29, 27, 24, 0.25);
-}
-
-.pizza-img-wrap {
-  position: relative;
-  width: 11rem;
-  height: 11rem;
-  margin: 0 auto 1.25rem;
-}
-@media (min-width: 640px) {
-  .pizza-img-wrap { width: 12rem; height: 12rem; }
-}
-
-.pizza-img-ring {
-  width: 100%;
-  height: 100%;
-  border-radius: 9999px;
-  overflow: hidden;
-  border: 4px solid var(--cream-dark);
-  box-shadow: 0 6px 14px -6px rgba(29, 27, 24, 0.3);
-}
-
-.pizza-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s ease-out;
-}
-.pizza-card:hover .pizza-img {
-  transform: rotate(18deg) scale(1.05);
-}
-
-.pizza-badge {
-  position: absolute;
-  top: 0.25rem;
-  left: 0.25rem;
-  padding: 0.25rem 0.625rem;
-  border-radius: 9999px;
-  background: rgba(251, 248, 243, 0.95);
-  font-size: 0.625rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--charcoal);
-}
-
-.pizza-info {
-  text-align: center;
-}
-
-.pizza-name {
-  margin: 0 0 0.375rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--charcoal);
-  transition: color 0.2s;
-}
-.pizza-card:hover .pizza-name {
-  color: var(--crimson);
-}
-
-.pizza-desc {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.6;
-  color: var(--muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.pizza-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 1.25rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(29, 27, 24, 0.05);
-}
-
-.pizza-price {
-  font-family: var(--font-anton), Anton, Impact, sans-serif;
-  font-size: 1.5rem;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--charcoal);
-}
-
-.pizza-add-btn {
-  width: 2.75rem;
-  height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 9999px;
-  background: var(--sage);
-  color: var(--charcoal);
-  cursor: pointer;
-  transition: background-color 0.3s, color 0.3s, transform 0.3s;
-}
-.pizza-card:hover .pizza-add-btn {
-  background: var(--crimson);
-  color: #fff;
-  transform: translateY(-2px);
-}
-.pizza-add-btn:active {
-  transform: scale(0.93);
-}
-
-/* =========================================================
-   2. CRAFTED WITH OBSESSION BANNER
-   ========================================================= */
-.craft-banner {
-  position: relative;
-  margin-top: 4rem;
-  padding: 2rem;
-  background: var(--sage);
-  border: 1px solid rgba(207, 213, 196, 0.5);
-  border-radius: 2.75rem;
-  overflow: hidden;
-}
-@media (min-width: 640px) {
-  .craft-banner { padding: 3rem; }
-}
-@media (min-width: 1024px) {
-  .craft-banner { padding: 3.5rem; }
-}
-
-.craft-art {
-  position: absolute;
-  color: rgba(29, 27, 24, 0.15);
-  pointer-events: none;
-  display: none;
-}
-.craft-art--left {
-  bottom: -1.5rem;
-  left: 2rem;
-  width: 9rem;
-  height: 9rem;
-}
-.craft-art--right {
-  top: 1.5rem;
-  right: 2rem;
-  width: 8rem;
-  height: 8rem;
-}
-@media (min-width: 768px) {
-  .craft-art--right { display: block; }
-}
-@media (min-width: 1024px) {
-  .craft-art--left { display: block; }
-}
-
-.craft-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-@media (min-width: 1024px) {
-  .craft-grid { grid-template-columns: 4fr 8fr; }
-}
-
-.craft-chip {
-  display: inline-block;
-  margin-bottom: 0.75rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.7);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--charcoal);
-}
-
-.craft-title {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-anton), Anton, Impact, sans-serif;
-  font-weight: 400;
-  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-size: clamp(2rem, 4.4vw, 3rem);
   line-height: 1;
   text-transform: uppercase;
   color: var(--charcoal);
 }
 
-.craft-text {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: rgba(29, 27, 24, 0.75);
-}
-
-.craft-pillars {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-@media (min-width: 640px) {
-  .craft-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 768px) {
-  .craft-pillars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-.craft-pillar {
-  padding: 1.25rem;
-  text-align: center;
-  background: rgba(251, 248, 243, 0.8);
-  border-radius: 1.5rem;
-  box-shadow: 0 1px 2px rgba(29, 27, 24, 0.05);
-  transition: transform 0.3s ease;
-}
-.craft-pillar:hover {
-  transform: translateY(-6px);
-}
-
-.craft-icon {
-  width: 3.5rem;
-  height: 3.5rem;
-  margin: 0 auto 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 1rem;
-  background: var(--sage);
-}
-.craft-icon--crimson { color: var(--crimson); }
-.craft-icon--tangerine { color: var(--tangerine); }
-
-.craft-pillar-title {
-  margin: 0 0 0.375rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--charcoal);
-}
-
-.craft-pillar-text {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.6;
-  color: var(--muted);
+/* Features wrapper (Features component brings its own container) */
+.menu-features {
+  margin-top: 0;
 }
 
 /* =========================================================
-   3. WHAT TO TRY TODAY (filters + horizontal carousel)
+   WHAT TO TRY TODAY (filters + horizontal carousel)
    ========================================================= */
 .try-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
   align-items: start;
-  margin-top: 5rem;
+  margin-top: 4.5rem;
   scroll-margin-top: 6rem;
 }
 @media (min-width: 1024px) {
@@ -419,7 +91,7 @@
 
 .try-text {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -434,7 +106,7 @@
 .try-pill {
   padding: 0.5rem 1rem;
   border-radius: 9999px;
-  border: 1px solid rgba(29, 27, 24, 0.1);
+  border: 1px solid var(--line);
   background: #fff;
   color: var(--charcoal);
   font-family: inherit;
@@ -444,38 +116,38 @@
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .try-pill:hover {
-  background: var(--sage);
+  border-color: rgba(28, 26, 23, 0.4);
 }
 .try-pill.is-active {
   background: var(--charcoal);
   border-color: var(--charcoal);
   color: #fff;
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.6);
 }
 
 .try-controls {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding-top: 0.75rem;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
 }
 
 .try-arrow {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1px solid rgba(29, 27, 24, 0.15);
+  border: 1px solid var(--line);
   background: #fff;
   color: var(--charcoal);
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(29, 27, 24, 0.06);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .try-arrow:hover {
-  background: var(--crimson);
-  border-color: var(--crimson);
+  background: var(--charcoal);
+  border-color: var(--charcoal);
   color: #fff;
 }
 
@@ -492,7 +164,7 @@
   padding: 0;
   border: none;
   border-radius: 9999px;
-  background: rgba(29, 27, 24, 0.2);
+  background: rgba(28, 26, 23, 0.2);
   cursor: pointer;
   transition: width 0.25s ease, background-color 0.25s ease;
 }
@@ -509,7 +181,7 @@
 .try-track {
   display: flex;
   gap: 1.25rem;
-  padding-bottom: 1rem;
+  padding: 0.25rem 0.25rem 1.5rem;
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
@@ -518,31 +190,33 @@
 }
 .try-track::-webkit-scrollbar { display: none; }
 
+/* Card: same family as PopularPizzas / MenuCard */
 .try-card {
-  flex: 0 0 16rem;
+  flex: 0 0 15.5rem;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.25rem;
+  padding: 14px;
   background: #fff;
-  border: 1px solid rgba(29, 27, 24, 0.05);
-  border-radius: 2rem;
-  box-shadow: 0 1px 2px rgba(29, 27, 24, 0.05);
-  transition: box-shadow 0.3s ease;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 @media (min-width: 640px) {
-  .try-card { flex-basis: 18rem; }
+  .try-card { flex-basis: 17rem; }
 }
 .try-card:hover {
-  box-shadow: 0 16px 32px -16px rgba(29, 27, 24, 0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 34px -18px rgba(0, 0, 0, 0.35);
 }
 
 .try-card-img-wrap {
   position: relative;
-  height: 11rem;
-  margin-bottom: 1rem;
-  border-radius: 1.5rem;
+  height: 10rem;
+  margin-bottom: 14px;
+  border-radius: 14px;
   background: var(--sage);
   overflow: hidden;
 }
@@ -555,60 +229,70 @@
   transition: transform 0.5s ease;
 }
 .try-card:hover .try-card-img {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
+/* Price: tilted dark badge, same look as the other cards */
 .try-card-price {
   position: absolute;
-  left: 0.625rem;
-  bottom: 0.625rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  background: rgba(29, 27, 24, 0.85);
+  left: 8px;
+  top: 8px;
+  padding: 4px 11px;
+  border-radius: 12px;
+  background: var(--badge);
   color: #fff;
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-family: var(--font-anton), Anton, Impact, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  transform: rotate(-4deg);
+  box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.5);
 }
 
 .try-card-name {
-  margin: 0 0 0.25rem;
-  font-size: 1rem;
+  margin: 0 2px 4px;
+  font-size: 0.9375rem;
   font-weight: 700;
+  line-height: 1.3;
   color: var(--charcoal);
 }
 
 .try-card-desc {
-  margin: 0;
+  margin: 0 2px;
   font-size: 0.75rem;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .try-card-btn {
   width: 100%;
-  margin-top: 1rem;
-  padding: 0.625rem 1rem;
+  margin-top: 14px;
+  padding: 11px 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.375rem;
+  gap: 6px;
   border: none;
   border-radius: 9999px;
-  background: var(--sage);
-  color: var(--charcoal);
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
+  background: var(--charcoal);
+  color: #fff;
+  font-family: var(--font-anton), Anton, Impact, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, transform 0.15s;
 }
 .try-card-btn:hover {
   background: var(--crimson);
-  color: #fff;
+}
+.try-card-btn:active {
+  transform: scale(0.97);
 }
 
 .try-empty {
@@ -618,10 +302,20 @@
   color: var(--muted);
 }
 
+/* Focus */
+.try-pill:focus-visible,
+.try-arrow:focus-visible,
+.try-dot:focus-visible,
+.try-card-btn:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 3px;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .menu-section * {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  .try-card:hover { transform: none; }
 }

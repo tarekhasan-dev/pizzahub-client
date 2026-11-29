@@ -1,8 +1,6 @@
-
 import HeroSection from "@/components/home/HeroSection";
 import MenuSection from "@/components/menu/MenuSection";
 import AboutSection from "@/components/about/AboutSection";
-import Footer from "@/components/footer/Footer";
 
 export default function HomePage() {
   return (
@@ -10,7 +8,6 @@ export default function HomePage() {
       <HeroSection />
       <MenuSection />
       <AboutSection />
-      <Footer />
     </div>
   );
 }

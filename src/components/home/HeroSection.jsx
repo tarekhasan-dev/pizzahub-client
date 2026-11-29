@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -5,8 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Check, Flame, Pizza, Sparkles } from "lucide-react";
+import useCart from "@/hooks/useCart";
 
-// Images live in /public/images. Later, swap this array for real menu items from your API.
 const flavors = [
   {
     id: "truffle",
@@ -49,66 +50,70 @@ const avatars = [
   { letter: "S", color: "bg-rose-600" },
 ];
 
-function FloatingLabel({ title, text, floatClass = "animate-float-slow", delay = "0s", className = "" }) {
+function FloatingLabel({
+  title,
+  text,
+  floatClass = "animate-float-slow",
+  delay = "0s",
+  className = "",
+}) {
   return (
     <div
       style={{ animationDelay: delay }}
-      className={`absolute z-30 rounded-2xl border border-tomato/20 bg-white/95 backdrop-blur-md px-4 py-2.5 shadow-xl transition-transform duration-300 hover:scale-105 ${floatClass} ${className}`}
+      className={`absolute z-30 rounded-xl border border-line bg-white/95 px-3.5 py-2 shadow-[0_12px_22px_-14px_rgba(0,0,0,0.4)] backdrop-blur-md ${floatClass} ${className}`}
     >
-      <p className="text-[10px] font-bold uppercase tracking-wide text-ember">
+      <p className="text-[9px] font-extrabold uppercase tracking-[0.12em] text-ember">
         {title}
       </p>
-      <p className="mt-0.5 text-[13px] font-semibold text-ink">{text}</p>
+      <p className="mt-0.5 text-[12px] font-semibold text-ink">{text}</p>
     </div>
   );
 }
 
-/**
- * onAddToCart: (flavor) => void — আপনার cart context-এর addToCart এখানে পাঠান।
- * উদাহরণ: <HeroSection onAddToCart={addToCart} />
- */
 export default function HeroSection({ onAddToCart }) {
+  const { addToCart } = useCart();
   const [active, setActive] = useState(0);
   const [added, setAdded] = useState(false);
   const [addCount, setAddCount] = useState(0);
   const timer = useRef(null);
   const flavor = flavors[active];
 
-  // unmount হলে timeout পরিষ্কার
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const handleAdd = () => {
-    onAddToCart?.(flavor); // cart state আপডেট হলে Navbar-এর ব্যাজও বদলাবে
+    (onAddToCart ?? addToCart)({
+      ...flavor,
+      isDemo: true,
+    });
+
     setAdded(true);
     setAddCount((c) => c + 1);
-    clearTimeout(timer.current); // আগের timeout বাতিল, তাই আর জমবে না
+    clearTimeout(timer.current);
     timer.current = setTimeout(() => setAdded(false), 1400);
   };
 
   return (
-    // "never" = OS-এ animation বন্ধ থাকলেও চলবে। Production-এ accessibility চাইলে "user" করুন।
-    <MotionConfig reducedMotion="never">
-      <section className="mx-auto max-w-[1216px] overflow-x-clip px-5 pb-20 pt-10 md:pt-12">
-        {/* Badge + heading */}
+    <MotionConfig reducedMotion="user">
+      <section className="mx-auto max-w-[1216px] overflow-x-clip px-5 pb-16 pt-3 md:pt-13">
         <div className="text-center">
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="inline-flex items-center gap-2.5 rounded-full bg-[#e9e6dc] px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-ink sm:text-[12px]"
+            className="relative z-20 inline-flex -translate-y-4 items-center gap-2.5 rounded-full border border-line bg-white px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink sm:text-[11px]"
           >
-            <span className="relative flex h-2.5 w-2.5">
+            <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-tomato opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-tomato" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-tomato" />
             </span>
             Handcrafted in Dhaka • 48-hr fermented dough
           </motion.span>
 
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-display relative z-20 mx-auto -mb-[clamp(1.5rem,4.2vw,3.6rem)] mt-3 text-[clamp(3.2rem,11.5vw,9.8rem)] leading-[0.88] text-ink"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-display relative z-20 mx-auto mb-4 mt-2 text-[clamp(2.8rem,8vw,6.2rem)] leading-[0.92] text-ink"
           >
             <span className="text-tomato">Wood-fired</span> Pizza
             <br />
@@ -116,12 +121,10 @@ export default function HeroSection({ onAddToCart }) {
           </motion.h1>
         </div>
 
-        {/* Feature card */}
-        <div className="relative rounded-[44px] border border-line bg-cream-deep px-6 pb-10 pt-[clamp(3.5rem,7.5vw,6.5rem)] shadow-[0_30px_60px_-40px_rgba(28,25,21,0.35)] sm:px-10 lg:px-12">
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr_auto]">
-            {/* Left: copy */}
+        <div className="relative -mt-16 rounded-[2rem] border border-line bg-[#eef0e8] px-6 py-10 sm:px-10 lg:px-12 lg:py-12">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr_auto]">
             <div className="order-2 lg:order-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-ember shadow-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-ember">
                 <Flame size={13} fill="currentColor" />
                 Chef&apos;s signature #1
               </span>
@@ -134,18 +137,19 @@ export default function HeroSection({ onAddToCart }) {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <h2 className="font-display mt-5 text-[clamp(2.2rem,4vw,3.1rem)] leading-[0.95] text-ink">
+                  <h2 className="font-display mt-5 text-[clamp(2rem,3.6vw,2.8rem)] leading-[0.98] text-ink">
                     {flavor.name}
                   </h2>
-                  <p className="mt-5 max-w-sm text-[17px] leading-7 text-ink-soft">
+
+                  <p className="mt-4 max-w-sm text-[15px] leading-7 text-ink-soft">
                     {flavor.description}
                   </p>
 
-                  <div className="mt-7">
-                    <p className="text-[12px] font-bold uppercase tracking-wide text-ink-soft">
+                  <div className="mt-6">
+                    <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-soft">
                       12&quot; Artisan Large
                     </p>
-                    <p className="font-display text-[44px] leading-none text-tomato">
+                    <p className="font-display mt-1 text-[40px] leading-none text-tomato">
                       ৳{flavor.price.toLocaleString()}
                     </p>
                   </div>
@@ -159,27 +163,27 @@ export default function HeroSection({ onAddToCart }) {
                 </Link>
               </div>
 
-              <div className="mt-7 flex items-center gap-3">
+              <div className="mt-7 flex items-center gap-3 border-t border-dashed border-ink/15 pt-5">
                 <div className="flex -space-x-2.5">
                   {avatars.map((a) => (
                     <span
                       key={a.letter}
-                      className={`grid h-9 w-9 place-items-center rounded-full border-2 border-cream-deep text-[11px] font-bold text-white ${a.color}`}
+                      className={`grid h-8 w-8 place-items-center rounded-full border-2 border-[#eef0e8] text-[10px] font-bold text-white ${a.color}`}
                     >
                       {a.letter}
                     </span>
                   ))}
                 </div>
-                <p className="text-[13px] text-ink-soft">
-                  <b className="text-ink">2,400+ pizza lovers</b> ordered this week
+
+                <p className="text-[12.5px] text-ink-soft">
+                  <b className="text-ink">2,400+ pizza lovers</b> ordered this
+                  week
                 </p>
               </div>
             </div>
 
-            {/* Center: pizza */}
-            <div className="order-1 flex justify-center lg:order-2">
+            <div className="relative z-10 order-1 flex justify-center lg:order-2 lg:-mt-1">
               <div className="relative aspect-square w-full max-w-[400px]">
-                {/* Rising steam / sparkle accent */}
                 <div className="animate-steam-rise pointer-events-none absolute -top-6 left-1/2 z-20 flex -translate-x-1/2 gap-5">
                   <Sparkles className="h-5 w-5 text-ember/70" />
                   <Sparkles className="h-4 w-4 text-tomato/60" />
@@ -192,6 +196,7 @@ export default function HeroSection({ onAddToCart }) {
                   delay="0s"
                   className="left-0 top-2 sm:-left-8"
                 />
+
                 <FloatingLabel
                   title="Dough"
                   text={flavor.dough}
@@ -199,6 +204,7 @@ export default function HeroSection({ onAddToCart }) {
                   delay="0.4s"
                   className="bottom-4 left-0 sm:-left-12"
                 />
+
                 <FloatingLabel
                   title="Cheese"
                   text={flavor.cheese}
@@ -216,7 +222,7 @@ export default function HeroSection({ onAddToCart }) {
                     transition={{ duration: 0.45, ease: "easeOut" }}
                     className="absolute inset-4"
                   >
-                    <div className="animate-float-slow relative h-full w-full overflow-hidden rounded-full border-[7px] border-white shadow-[0_30px_60px_-20px_rgba(28,25,21,0.45)]">
+                    <div className="animate-float-slow relative h-full w-full overflow-hidden rounded-full border-[6px] border-white shadow-[0_30px_60px_-24px_rgba(28,25,21,0.45)]">
                       <Image
                         src={flavor.image}
                         alt={flavor.name}
@@ -231,18 +237,16 @@ export default function HeroSection({ onAddToCart }) {
               </div>
             </div>
 
-            {/* Right: add to cart + flavors */}
-            <div className="order-3 flex items-center justify-center gap-6 lg:flex-col lg:gap-8">
+            <div className="order-3 flex items-center justify-center gap-6 lg:flex-col lg:gap-7">
               <motion.button
                 type="button"
                 onClick={handleAdd}
-                whileHover={{ scale: 1.07 }} // rotate সরানো হয়েছে, তাই টেক্সট আর কাত হবে না
-                whileTap={{ scale: 0.92 }}
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.93 }}
                 transition={{ type: "spring", stiffness: 320, damping: 18 }}
                 aria-label="Add to cart"
-                className="focus-ring relative grid h-[124px] w-[124px] shrink-0 place-items-center rounded-full bg-tomato text-center text-white shadow-[0_18px_36px_-8px_rgba(200,31,31,0.6)] ring-[6px] ring-tomato/15 transition-colors hover:bg-tomato-dark"
+                className="focus-ring relative grid h-[112px] w-[112px] shrink-0 place-items-center rounded-full bg-tomato text-center text-white shadow-[0_16px_30px_-10px_rgba(200,31,31,0.6)] ring-[5px] ring-tomato/15 transition-colors hover:bg-tomato-dark"
               >
-                {/* Ripple: প্রতি ক্লিকে নতুন করে চলে, বাটনের ওপরেও দেখা যায় */}
                 {addCount > 0 && (
                   <motion.span
                     key={addCount}
@@ -264,19 +268,25 @@ export default function HeroSection({ onAddToCart }) {
                   >
                     {added ? (
                       <motion.span
-                        key={addCount} // প্রতিবার ক্লিকে চেক আইকন পপ করবে
+                        key={addCount}
                         initial={{ scale: 0.4 }}
                         animate={{ scale: 1 }}
-                        transition={{ type: "spring", stiffness: 500, damping: 12 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 500,
+                          damping: 12,
+                        }}
                       >
-                        <Check size={26} strokeWidth={3} />
+                        <Check size={24} strokeWidth={3} />
                       </motion.span>
                     ) : (
-                      <Pizza size={26} />
+                      <Pizza size={24} />
                     )}
-                    <span className="font-display mt-1 text-[17px] leading-none">
+
+                    <span className="font-display mt-1 text-[16px] leading-none">
                       {added ? "Added!" : "Add to cart"}
                     </span>
+
                     <span className="mt-1 text-[10px] font-semibold opacity-90">
                       {added ? "In your cart" : "+ Quick Add"}
                     </span>
@@ -284,11 +294,12 @@ export default function HeroSection({ onAddToCart }) {
                 </AnimatePresence>
               </motion.button>
 
-              <div className="rounded-3xl bg-white p-3 shadow-md">
-                <p className="mb-2 text-center text-[10px] font-bold uppercase tracking-wider text-ink-soft">
+              <div className="rounded-2xl border border-line bg-white p-3">
+                <p className="mb-2 text-center text-[9px] font-extrabold uppercase tracking-[0.12em] text-ink-soft">
                   Switch flavor
                 </p>
-                <div className="flex gap-3 lg:flex-col">
+
+                <div className="flex gap-2.5 lg:flex-col">
                   {flavors.map((f, i) => (
                     <button
                       key={f.id}
@@ -296,13 +307,24 @@ export default function HeroSection({ onAddToCart }) {
                       onClick={() => setActive(i)}
                       aria-label={`Show ${f.name}`}
                       aria-pressed={i === active}
-                      className={`focus-ring relative h-14 w-14 overflow-hidden rounded-2xl transition ${
+                      style={{
+                        position: "relative",
+                        width: 52,
+                        height: 52,
+                      }}
+                      className={`focus-ring relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-xl transition ${
                         i === active
                           ? "ring-[3px] ring-tomato ring-offset-2 ring-offset-white"
-                          : "opacity-80 hover:opacity-100"
+                          : "opacity-75 hover:opacity-100"
                       }`}
                     >
-                      <Image src={f.image} alt="" fill sizes="56px" className="object-cover" />
+                      <Image
+                        src={f.image}
+                        alt=""
+                        fill
+                        sizes="52px"
+                        className="object-cover"
+                      />
                     </button>
                   ))}
                 </div>

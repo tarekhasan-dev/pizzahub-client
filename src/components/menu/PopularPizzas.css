@@ -1,0 +1,350 @@
+.pc-wrap {
+  --pc-cream-deep: #f3efe6;
+  --pc-sage: #e6e9df;
+  --pc-ink: #1c1915;
+  --pc-ink-soft: #5d5850;
+  --pc-line: #e7e1d6;
+  --pc-tomato: #c81f1f;
+  --pc-tomato-dark: #a31717;
+  --pc-ember: #e8590c;
+  --pc-badge: #4a4846;
+
+  margin-bottom: 72px;
+}
+
+/* ---------- হেডার ---------- */
+
+.pc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.pc-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pc-ember);
+}
+
+.pc-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--pc-ink);
+}
+
+.pc-sub {
+  max-width: 380px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--pc-ink-soft);
+}
+
+.pc-viewall {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pc-ink);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--pc-line);
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pc-viewall:hover {
+  color: #fff;
+  background: var(--pc-ink);
+}
+
+/* ---------- গ্রিড ---------- */
+
+.pc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  padding-top: 14px;
+}
+
+/* ---------- কার্ড ---------- */
+
+.pc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--pc-line);
+  border-radius: 22px;
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 34px -18px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- প্রাইস ব্যাজ ---------- */
+
+.pc-price {
+  position: absolute;
+  top: -14px;
+  left: -8px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 5px;
+  color: #fff;
+  background: var(--pc-badge);
+  border-radius: 12px;
+  transform: rotate(-4deg);
+  box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.5);
+}
+
+.pc-price-coin {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--pc-tomato);
+  border-radius: 50%;
+}
+
+.pc-price-num {
+  font-family: var(--font-display), sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- ছবি ---------- */
+
+.pc-scene {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  background: var(--pc-sage);
+  border-radius: 14px;
+}
+
+.pc-scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.pc-card:hover .pc-scene-img {
+  transform: scale(1.06);
+}
+
+.pc-scene-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 25, 21, 0.3) 0%,
+    rgba(28, 25, 21, 0) 45%,
+    rgba(28, 25, 21, 0.15) 100%
+  );
+}
+
+.pc-name {
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  right: 14px;
+  z-index: 2;
+  margin: 0;
+  padding: 4px 6px;
+  overflow: hidden;
+  font-family: var(--font-display), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--pc-ink);
+  background: #fff;
+  border-radius: 8px;
+}
+
+.pc-tag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 3px 9px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--pc-ink);
+  border-radius: 7px;
+}
+
+/* ---------- উপকরণ ---------- */
+
+.pc-label {
+  margin: 16px 2px 8px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pc-ink-soft);
+}
+
+.pc-slots {
+  display: flex;
+  gap: 8px;
+  margin: 0 2px;
+}
+
+.pc-slot {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  background: var(--pc-cream-deep);
+  border-radius: 12px;
+  cursor: help;
+  transition: transform 0.2s;
+}
+
+.pc-slot:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.pc-desc {
+  display: -webkit-box;
+  margin: 12px 2px 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--pc-ink-soft);
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------- রিওয়ার্ড ---------- */
+
+.pc-rewards {
+  display: flex;
+  justify-content: space-around;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 9px 8px;
+  background: var(--pc-sage);
+  border-radius: 12px;
+}
+
+.pc-reward {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pc-ink);
+}
+
+.pc-reward + .pc-reward {
+  padding-left: 10px;
+  border-left: 1px solid rgba(28, 25, 21, 0.12);
+}
+
+.pc-reward-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.pc-reward-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.pc-reward-icon--star {
+  color: var(--pc-ember);
+}
+
+.pc-reward-icon--time {
+  color: var(--pc-tomato);
+}
+
+/* ---------- বাটন ---------- */
+
+.pc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  background: var(--pc-ink);
+  border: 0;
+  border-radius: 999px;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.pc-btn:hover {
+  background: var(--pc-tomato);
+}
+
+.pc-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- ফোকাস ও মোশন ---------- */
+
+.pc-btn:focus-visible,
+.pc-viewall:focus-visible {
+  outline: 2px solid var(--pc-tomato);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-card,
+  .pc-scene-img,
+  .pc-slot,
+  .pc-btn {
+    transition: none;
+  }
+
+  .pc-card:hover,
+  .pc-card:hover .pc-scene-img,
+  .pc-slot:hover {
+    transform: none;
+  }
+}

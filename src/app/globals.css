@@ -1,7 +1,6 @@
-
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+/* @import "tw-animate-css"; */
+/* @import "shadcn/tailwind.css"; */
 
 @custom-variant dark (&:is(.dark *));
 
@@ -19,16 +18,16 @@
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
 
-  /* PizzaHub Colors */
-  --color-cream: #fbf8f3;
-  --color-cream-deep: #f3efe6;
+  /* PizzaHub Colors (dark mode এ বদলায়) */
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
   --color-sage: #e6e9df;
-  --color-ink: #1c1915;
-  --color-ink-soft: #5d5850;
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-tomato: #c81f1f;
   --color-tomato-dark: #a31717;
   --color-ember: #e8590c;
-  --color-line: #e7e1d6;
+  --color-line: var(--line);
 
   /* Shadcn Colors */
   --color-sidebar-ring: var(--sidebar-ring);
@@ -111,6 +110,13 @@
 
   --radius: 0.625rem;
 
+  /* PizzaHub brand variables */
+  --cream: #fbf8f3;
+  --cream-deep: #f3efe6;
+  --ink: #1c1915;
+  --ink-soft: #5d5850;
+  --line: #e7e1d6;
+
   /* Sidebar */
   --sidebar: #fbf8f3;
   --sidebar-foreground: #1c1915;
@@ -160,6 +166,13 @@
   --chart-4: #d8d2c6;
   --chart-5: #8a8377;
 
+  /* PizzaHub brand variables */
+  --cream: oklch(0.145 0 0);
+  --cream-deep: oklch(0.205 0 0);
+  --ink: oklch(0.985 0 0);
+  --ink-soft: oklch(0.708 0 0);
+  --line: oklch(1 0 0 / 10%);
+
   /* Sidebar */
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
@@ -170,6 +183,53 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: #e23a3a;
 }
+
+/* ========================================
+   CUSTOM UTILITIES USED BY HeroSection
+======================================== */
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: #fff;
+  padding: 0.85rem 1.6rem;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-dark:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-tomato);
+  outline-offset: 3px;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes steam-rise {
+  0% { transform: translateY(6px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10px); opacity: 0; }
+}
+
+.animate-float-slow { animation: float-slow 5s ease-in-out infinite; }
+.animate-float-reverse { animation: float-reverse 6s ease-in-out infinite; }
+.animate-steam-rise { animation: steam-rise 3s ease-in-out infinite; }
 
 /* ========================================
    GLOBAL BASE STYLES
@@ -188,4 +248,109 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+}
+
+/* ========================================
+   NOTCH NAVBAR
+======================================== */
+
+.dark .btn-dark {
+  background: var(--primary);
+  color: #fff;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding: 0 0.25rem;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.notch-well {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 76px;
+  height: 44px;
+  margin-left: -38px;
+  border-radius: 0 0 38px 38px;
+  background: var(--background);
+  opacity: 0;
+  transform: scale(0.75) translateY(-6px);
+  transition: opacity 0.3s ease,
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nav-icon-circle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  border: 4px solid transparent;
+  border-radius: 9999px;
+  color: var(--muted-foreground);
+  transition: all 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  transition: all 0.25s ease;
+}
+
+.nav-item:hover:not([data-active="true"]) .nav-icon-circle {
+  color: var(--color-tomato);
+  background: color-mix(in oklab, var(--color-tomato) 10%, transparent);
+  transform: translateY(-2px);
+}
+
+.nav-item[data-active="true"] .notch-well {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.nav-item[data-active="true"] .nav-icon-circle {
+  width: 54px;
+  height: 54px;
+  transform: translateY(-22px);
+  background: linear-gradient(145deg, #dc2626 0%, #b91c1c 100%);
+  color: #fff;
+  border-color: var(--card);
+  box-shadow: 0 10px 22px -4px rgba(200, 30, 30, 0.45);
+}
+
+.nav-item[data-active="true"] .nav-label {
+  color: var(--color-tomato);
+  font-weight: 700;
+  transform: translateY(-12px);
+}
+
+.nav-item:focus-visible .nav-icon-circle {
+  outline: 2px solid var(--color-tomato);
+  outline-offset: 2px;
+}
+
+.nav-icon-circle {
+  flex-shrink: 0;
+  min-width: px;
+}
+
+
+.font-display {
+  font-family: "Anton", sans-serif;
 }
